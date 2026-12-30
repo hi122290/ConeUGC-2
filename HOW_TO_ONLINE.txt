@@ -1,0 +1,29 @@
+ConeUGC 2 online places
+=======================
+1. SERVER (once)
+   - Install Node.js from https://nodejs.org
+   - Double-click server\deploy.bat and sign in to Cloudflare in the browser.
+   - Copy the https://....workers.dev address it prints.
+
+2. GAME
+   - Copy this zip's contents over your ConeUGC-2 folder (it replaces 4 files).
+   - If you build with CMake, delete nothing; just run the configure step again so it sees the new .cpp files.
+   - If you build with the Visual Studio project instead, add Online.cpp, OnlineGame.cpp and PlacesWindow.cpp to it.
+   - Next to Blocks3D.exe, make a file called server.txt containing the server address.
+   - Give friends the whole Release folder, including server.txt and content.
+
+3. PLAYING
+   - File > Places (or F2): list of places, Play, Refresh, Leave place, Publish.
+   - To publish: build in Hangout, take a screenshot (Win+Shift+S, save it), type a title,
+     choose the screenshot, click Publish.
+   - / opens chat. Right-drag turns the camera. Click the game to get movement keys back.
+
+LIMITS
+   - 16 players per place. Hangout is offline, just you.
+   - Online places are play-only: loose parts don't fall or get pushed.
+   - Maps keep parts only (position, rotation, size, colour, shape, surfaces).
+   - The game has no Save button: Hangout builds are lost when you close it.
+   - No moderation: anyone with the client can publish and chat.
+     To be able to delete places: cd server, run "npx wrangler secret put ADMIN_KEY", then
+     curl -X DELETE -H "x-admin-key: YOURKEY" https://YOUR-SERVER/places/PLACE-ID
+     (place IDs are listed at https://YOUR-SERVER/places)

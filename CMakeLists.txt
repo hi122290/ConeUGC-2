@@ -32,7 +32,7 @@ target_link_libraries(Blocks3D PRIVATE
     GLG3D G3D IMGUI SDL2-static jpeg-static libpng18_static libzs ode_singles
     OpenGL32 Glu32
     Advapi32 Cfgmgr32 Comctl32 Comdlg32 Setupapi Shell32 Ole32 OleAut32 Uuid
-    User32 Gdi32 Winmm Ws2_32)
+    User32 Gdi32 Winmm Ws2_32 Winhttp Gdiplus)
 
 set_target_properties(Blocks3D PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
